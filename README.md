@@ -34,7 +34,12 @@ nap 是住在 Mac 菜单栏里的小计时器。写代码、赶方案时，它�
 
 ## 在 Mac 上用起来
 
-需要 **macOS 13 或更新版本**、Xcode Command Line Tools 和 **Node.js 18+**。当前已验证 Apple Silicon；构建脚本按当前 Mac 的架构生成安装包。
+支持 **Apple Silicon Mac，macOS 13 或更新版本**。
+
+1. [下载最新安装包][macos-download]并解压。
+2. 将 `休息一下.app` 拖进「应用程序」文件夹后打开。
+
+如果想从源码构建，需要 Xcode Command Line Tools 和 **Node.js 18+**。构建脚本按当前 Mac 的架构生成安装包，当前已验证 Apple Silicon。
 
 ```sh
 git clone https://github.com/m0ck1ng/nap.git
@@ -60,3 +65,5 @@ npm run dev
 源码、测试和构建说明见 [开发指南](docs/DEVELOPMENT.md)。产品规则记录在 [PRODUCT.md](PRODUCT.md)，配色与组件约定在 [DESIGN.md](DESIGN.md)。
 
 应用内嵌 Nunito 和 Literata 字体，感谢字体作者。许可信息见 [第三方说明](THIRD_PARTY_NOTICES.md)。
+
+[macos-download]: https://github.com/m0ck1ng/nap/releases/latest/download/nap-macOS-AppleSilicon.zip
