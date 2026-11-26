@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFDF7">
+  <meta name="description" content="休息一下，按你的节奏提醒眼睛休息。">
+  <title>休息一下 · nap · 给眼睛放个小假</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="timer.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-timer" viewBox="0 0 24 24"><path d="M9 2h6m-3 0v3m7 2 2-2"/><circle cx="12" cy="14" r="8"/><path d="M12 9v5l3 2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M19 3c-9 0-14 4-14 10a6 6 0 0 0 6 6c6 0 8-8 8-16Z"/><path d="m4 21 10-11"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h2m6 0h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5Zm5 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0c0 8 3 8 3 9H2c0-1 3-1 3-9Zm5 12h4"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" aria-label="休息一下首页"><img src="assets/logo.svg" alt="" width="42" height="42"><span>休息一下<span class="brand-caption">nap · 给眼睛放个小假</span></span></a>
+      <nav class="navigation" aria-label="主导航">
+        <a class="nav-link selected" href="#home" data-page="home"><svg class="icon"><use href="#i-timer"/></svg>休息提醒</a>
+        <a class="nav-link" href="#history" data-page="history"><svg class="icon"><use href="#i-calendar"/></svg>休息记录</a>
+        <a class="nav-link" href="#guide" data-page="guide"><span class="guide-full">使用指南</span><span class="guide-short">指南</span><span class="tiny-arrow">↗</span></a>
+      </nav>
+      <span class="local-badge"><span class="status-dot"></span>只属于你的休息时间</span>
+    </div>
+  </header>
+  <main class="container">
+    <section id="home-page" class="page">
+      <div class="page-heading">
+        <div><div class="eyebrow">小小休息，大大充电</div><h1>认真工作，也要<span class="highlight">好好休息。</span></h1><p>把休息交给我，把目光留给窗外。</p></div>
+        <div class="date-label"><svg class="icon"><use href="#i-calendar"/></svg><span id="today-label"></span></div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="main-column">
+          <section class="card timer-card" aria-labelledby="timer-heading">
+            <div class="card-heading"><h2 id="timer-heading"><svg class="icon"><use href="#i-timer"/></svg>下一次休息</h2><span class="pill green" id="timer-status"><span class="status-dot"></span>提醒已开启</span></div>
+            <div class="timer-scene">
+              <svg class="sparkle sparkle-left" viewBox="0 0 50 65" aria-hidden="true"><path d="m25 4 5 19 17 6-17 6-5 20-5-20-17-6 17-6Z" fill="#FFD23F" stroke="#1F2233" stroke-width="2.5"/></svg>
+              <div class="timer-dial">
+                <svg class="dial-svg" viewBox="0 0 280 280" aria-hidden="true"><circle class="dial-shadow" cx="140" cy="145" r="126"/><circle class="dial-outline" cx="140" cy="138" r="126"/><circle class="dial-track" cx="140" cy="138" r="112"/><circle class="dial-progress" id="work-progress" cx="140" cy="138" r="112"/><circle class="dial-face" cx="140" cy="138" r="97"/><g class="dial-ticks"><path d="M140 51v6m0 162v6M53 138h6m162 0h6M79 77l4 4m114 114 4 4M79 199l4-4M197 81l4-4"/></g></svg>
+                <div class="dial-content"><span class="dial-label" id="dial-label">距离下次休息还有</span><span class="countdown" id="work-countdown" role="timer" aria-label="距离下次休息">20:00</span><span class="dial-unit" id="dial-unit">分钟 : 秒</span></div>
+              </div>
+              <div class="handwritten-note">眼睛也要<br>喘口气呀！<svg viewBox="0 0 70 40" aria-hidden="true"><path d="M63 3C57 32 27 31 7 18m0 0 3 13m-3-13 14-2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <svg class="sparkle sparkle-right" viewBox="0 0 30 30" aria-hidden="true"><path d="m15 2 3 9 9 4-9 3-3 9-4-9-9-3 9-4Z" fill="#ECE4FF" stroke="#1F2233" stroke-width="2"/></svg>
+            </div>
+            <p class="timer-description" id="timer-description">每专注 20 分钟，给眼睛 20 秒的小假期。</p>
+            <div class="timer-actions"><button class="button primary large" id="start-rest"><svg class="icon"><use href="#i-leaf"/></svg>现在休息一下</button><button class="button secondary large" id="pause-timer"><svg class="icon"><use href="#i-pause"/></svg><span>暂停提醒</span></button></div>
+            <div class="timer-footer"><span><span class="status-dot"></span><span id="schedule-summary">工作日 09:00–18:00 生效</span></span><span id="next-time"></span></div>
+          </section>
+          <section class="today-section" aria-labelledby="today-heading"><div class="section-heading"><h2 id="today-heading">今天，给眼睛的关照</h2><span>一点点，也很棒</span></div><div class="stats-grid">
+            <div class="stat-tile blue"><span class="stat-label">完成休息</span><div><strong id="stat-count">0</strong><span>次</span></div><svg class="stat-symbol" viewBox="0 0 42 42" aria-hidden="true"><path d="m13 21 6 6 12-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="21" r="17" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+            <div class="stat-tile purple"><span class="stat-label">累计休息</span><div><strong id="stat-time">0</strong><span id="stat-time-unit">秒</span></div><svg class="stat-symbol icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
+            <div class="stat-tile yellow"><span class="stat-label">连续关照</span><div><strong id="stat-streak">0</strong><span>天</span></div><svg class="stat-symbol" viewBox="0 0 42 42" aria-hidden="true"><path d="m21 4 5 11 12 2-9 9 2 12-10-6-11 6 3-12-9-9 12-2Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+          </div></section>
+        </div>
+        <aside class="settings-column">
+          <section class="card settings-card" aria-labelledby="settings-heading">
+            <div class="card-heading"><h2 id="settings-heading"><svg class="icon"><use href="#i-clock"/></svg>我的休息节奏</h2><span class="save-state" id="save-state"><svg class="icon"><use href="#i-check"/></svg>已保存</span></div>
+            <form id="settings-form">
+              <fieldset><legend>多久提醒一次？</legend><div class="segmented" id="interval-options"><button type="button" data-value="20" aria-pressed="true" class="selected">20 分钟</button><button type="button" data-value="30" aria-pressed="false">30 分钟</button><button type="button" data-value="45" aria-pressed="false">45 分钟</button><button type="button" data-value="custom" aria-pressed="false">自定义</button></div><div class="custom-field" id="custom-interval-field" hidden><label for="custom-interval">间隔分钟数</label><input type="number" id="custom-interval" min="1" max="180" value="20"><span>分钟</span></div></fieldset>
+              <fieldset><legend>每次休息多久？</legend><div class="segmented" id="duration-options"><button type="button" data-value="20" aria-pressed="true" class="selected">20 秒</button><button type="button" data-value="30" aria-pressed="false">30 秒</button><button type="button" data-value="60" aria-pressed="false">60 秒</button><button type="button" data-value="custom" aria-pressed="false">自定义</button></div><div class="custom-field" id="custom-duration-field" hidden><label for="custom-duration">休息秒数</label><input type="number" id="custom-duration" min="5" max="600" value="20"><span>秒</span></div></fieldset>
+              <div class="settings-rule"></div>
+              <fieldset><legend><svg class="icon"><use href="#i-calendar"/></svg>在哪些时间提醒？</legend><div class="time-range"><div><label for="start-time">开始时间</label><input type="time" id="start-time" value="09:00" required></div><span class="time-separator">—</span><div><label for="end-time">结束时间</label><input type="time" id="end-time" value="18:00" required></div></div><div class="days-heading"><span>每周重复</span><button type="button" class="text-button" id="select-weekdays">选工作日</button></div><div class="weekday-buttons" id="weekday-options"><button type="button" data-day="1" class="selected" aria-pressed="true" aria-label="星期一">一</button><button type="button" data-day="2" class="selected" aria-pressed="true" aria-label="星期二">二</button><button type="button" data-day="3" class="selected" aria-pressed="true" aria-label="星期三">三</button><button type="button" data-day="4" class="selected" aria-pressed="true" aria-label="星期四">四</button><button type="button" data-day="5" class="selected" aria-pressed="true" aria-label="星期五">五</button><button type="button" data-day="6" aria-pressed="false" aria-label="星期六">六</button><button type="button" data-day="0" aria-pressed="false" aria-label="星期日">日</button></div><p class="field-note" id="schedule-note">其他时间不打扰，安心下班。</p></fieldset>
+              <div class="sound-row"><span><svg class="icon"><use href="#i-sound"/></svg>休息时，叮一声</span><button type="button" id="sound-toggle" class="toggle on" role="switch" aria-checked="true" aria-label="休息提示音"><span></span></button></div>
+              <div class="permission-row" id="permission-row"><span>想收到系统通知？</span><button type="button" class="text-button" id="enable-notifications">开启通知 <span>↗</span></button></div>
+            </form>
+          </section>
+          <section class="tip-card"><div class="tip-content"><span class="pill purple">休息小贴士</span><h2>试试 20-20-20 法则</h2><p>每看屏幕 20 分钟，<br>看向 6 米外，至少 20 秒。</p></div><svg class="eyes-illustration" viewBox="0 0 116 116" aria-hidden="true"><path d="m16 13 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm84 64 3 6 6 2-6 3-3 6-3-6-6-3 6-2Z" fill="#FFD23F" stroke="#1F2233" stroke-width="2"/><g stroke="#1F2233" stroke-width="2.8"><ellipse cx="44" cy="57" rx="19" ry="26" fill="#FFFDF7" transform="rotate(12 44 57)"/><ellipse cx="80" cy="53" rx="19" ry="26" fill="#FFFDF7" transform="rotate(12 80 53)"/><ellipse cx="49" cy="60" rx="7" ry="11" fill="#1F2233"/><ellipse cx="85" cy="56" rx="7" ry="11" fill="#1F2233"/><path d="M52 93q12 9 23-2" fill="none" stroke-linecap="round"/></g><circle cx="51" cy="56" r="2.5" fill="#FFFDF7"/><circle cx="87" cy="52" r="2.5" fill="#FFFDF7"/></svg></section>
+        </aside>
+      </div>
+      <footer class="footer"><span><svg class="icon"><use href="#i-leaf"/></svg>照顾眼睛，是一件值得坚持的小事。</span><span>nap · 休息一下 <span class="footer-star">✦</span> 好好看世界</span></footer>
+    </section>
+    <section id="history-page" class="page" hidden><div class="page-heading"><div><div class="eyebrow">每一次休息，都算数</div><h1>留给眼睛的<span class="highlight">小假期。</span></h1><p>这里记录你真正留给眼睛的时间。</p></div><a class="button secondary" href="#home">回去继续专注 <svg class="icon"><use href="#i-arrow"/></svg></a></div><section class="card history-card"><div class="card-heading"><h2>休息记录</h2><span class="pill blue" id="history-total">0 次休息</span></div><div id="history-list"></div></section></section>
+    <section id="guide-page" class="page" hidden><div class="page-heading"><div><div class="eyebrow">按自己的节奏来</div><h1>把休息，变成<span class="highlight">小习惯。</span></h1><p>花一分钟设置，剩下的交给“休息一下”。</p></div></div><div class="guide-grid"><article class="card guide-card"><span class="guide-number yellow">1</span><h2>找到舒服的节奏</h2><p>在“我的休息节奏”中设置提醒间隔和休息时长。想从小习惯开始，可以试试每 20 分钟休息 20 秒。</p></article><article class="card guide-card"><span class="guide-number blue">2</span><h2>只在你需要时提醒</h2><p>选择开始、结束时间和每周日期，修改后自动保存。结束时间早于开始时间时，会跨到第二天；两者相同则从开始时间起连续生效 24 小时。</p></article><article class="card guide-card"><span class="guide-number green">3</span><h2>把目光移开一会儿</h2><p>倒计时弹出后，看看远处，眨眨眼。如果手头正忙，可以选择“5 分钟后提醒”。休息结束后会自动开始下一轮。</p></article></div><section class="card guide-platform"><h2>让提醒陪着你</h2><p id="platform-guide">网页版需保持页面打开。后台标签页、电脑睡眠或浏览器退出可能中断提醒；macOS 应用在窗口关闭后仍会留在菜单栏运行，电脑唤醒后会重新开始一轮。</p><p>设置和记录只保存在这台设备上。系统通知需要你主动开启；不开通知，也会弹出休息倒计时。</p><a href="#home" class="button primary">开始我的休息节奏 <svg class="icon"><use href="#i-arrow"/></svg></a></section></section>
+  </main>
+  <dialog id="rest-dialog" class="rest-dialog" aria-labelledby="rest-title" aria-describedby="rest-instruction"><div class="rest-sheet"><div class="rest-top"><span class="pill green"><svg class="icon"><use href="#i-leaf"/></svg>眼睛的小假期</span><button class="circle-button" id="close-rest" aria-label="结束本次休息"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="rest-landscape" aria-hidden="true"><svg viewBox="0 0 480 155"><defs><clipPath id="landscape-clip"><rect x="20" y="9" width="440" height="137" rx="65"/></clipPath></defs><g clip-path="url(#landscape-clip)"><rect x="20" y="9" width="440" height="137" fill="#E3EDFF"/><circle cx="348" cy="46" r="23" fill="#FFD23F" stroke="#1F2233" stroke-width="3"/><path d="M-10 129Q95 30 210 112T490 106v50H-10Z" fill="#DCF7E6" stroke="#1F2233" stroke-width="3"/><path d="M-10 164Q145 65 274 136T480 105v75H-10Z" fill="#22C55E" stroke="#1F2233" stroke-width="3"/><path d="M82 47q12-13 24 0m125-14q9-10 18 0" fill="none" stroke="#1F2233" stroke-width="3" stroke-linecap="round"/></g><rect x="20" y="9" width="440" height="137" rx="65" fill="none" stroke="#1F2233" stroke-width="3"/></svg></div><h2 id="rest-title">休息一下，好好看世界。</h2><p id="rest-instruction">把目光移向远处，放松肩膀，慢慢眨眨眼。</p><div class="rest-counter"><span id="rest-countdown" role="timer">00:20</span><span>留给眼睛的时间</span></div><div class="rest-progress-track"><div id="rest-progress"></div></div><div class="rest-actions"><button class="button primary" id="finish-rest"><svg class="icon"><use href="#i-check"/></svg>我休息好了</button><button class="button secondary" id="snooze-rest"><svg class="icon"><use href="#i-clock"/></svg>5 分钟后提醒</button></div><p class="rest-bottom-note">不用一直看着倒计时，到时间会叮一声。</p></div></dialog>
+  <div class="toast" id="toast" role="status" hidden><svg class="icon"><use href="#i-check"/></svg><span></span></div>
+  <noscript><p class="noscript">请启用 JavaScript，以运行定时提醒。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/build/
+/dist/
+/previews/
+/.impeccable/
+/.taste-skill/
+node_modules/
+.DS_Store
+*.log

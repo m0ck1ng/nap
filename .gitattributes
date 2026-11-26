@@ -1,0 +1,2 @@
+# Preserve bundled third-party license text verbatim.
+*-LICENSE.txt whitespace=-blank-at-eol
